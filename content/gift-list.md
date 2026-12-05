@@ -151,24 +151,14 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     alt="Nintendo Switch 2 Pro Controller box art"
 ></gift-item>
 <gift-item
-    link="https://www.genkithings.com/products/genki-grips-split-shell?variant=67739022819402"
+    link="https://www.genkithings.com/collections/genki-grips"
     linkText="Genki"
-    image="https://cdn.shopify.com/s/files/1/0083/9112/files/genki-grips-thumb-split-white-20261103.png?v=1793717793&width=800"
-    id="genki-grips-split-shell-polar-white"
-    description="Genki Grips Split Shell in Polar White (Cyber Panda setup, part 1 of 2)"
-    price="29"
-    title="Genki Grips Split Shell for Switch 2"
-    alt="Genki Grips Split Shell case in Polar White"
-></gift-item>
-<gift-item
-    link="https://www.genkithings.com/products/genki-grips-playful-grips?variant=67739029274698"
-    linkText="Genki"
-    image="https://cdn.shopify.com/s/files/1/0083/9112/files/genki-grips-thumb-playful-haze-20261103.png?v=1793717792&width=800"
-    id="genki-grips-playful-pack-smoky-haze"
-    description="Genki Grips Playful Grip Pack in Smoky Haze (Cyber Panda setup, part 2 of 2) - includes the Dragonback, Handlebar and Boomerang shapes"
-    price="25"
-    title="Genki Grips Playful Grip Pack for Switch 2"
-    alt="Genki Grips Playful Grip Pack in Smoky Haze"
+    image="https://www.genkithings.com/cdn/shop/t/96/assets/genki-grips-preset-cyber-panda-20261109_900x.png?v=183704470710335471601795085238&width=800"
+    id="genki-grips-cyber-panda-set"
+    description="Cyber Panda preset: Split Shell in Polar White + Playful Grip Pack in Smoky Haze (Dragonback, Handlebar, Boomerang shapes)"
+    price="54"
+    title="Genki Grips Cyber Panda Set"
+    alt="Genki Grips Cyber Panda build with Polar White split shell and Smoky Haze grips"
 ></gift-item>
 <gift-item
     link="https://www.nintendo.com/us/store/products/pokemon-pokopia-expansion-pass-70070000037146-switch-2/"
