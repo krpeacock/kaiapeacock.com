@@ -135,12 +135,13 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     alt="teenage engineering K.O.-AMP 35 portable amplifier"
 ></gift-item>
 <gift-item
-    link="https://www.williams-sonoma.com/products/breville-barista-express-espresso-maker/"
-    linkText="Williams-Sonoma"
+    link="https://www.breville.com/en-us/product/bes870"
+    linkText="Breville"
     image="https://assets.breville.com/cdn-cgi/image/width=800,format=auto/Dynamic_Bundle/US/BES870XL_Transparent_1300x1300.png"
     id="breville-barista-express"
-    description="Breville Barista Express espresso machine (BES870) - price is Breville's list price; check the linked store for current price"
-    price="699.95"
+    description="Breville Barista Express espresso machine (BES870)"
+    originalPrice="699.95"
+    price="549.95"
     title="Breville Barista Express Espresso Machine"
     alt="Breville Barista Express espresso machine"
 ></gift-item>
