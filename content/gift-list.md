@@ -114,6 +114,16 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     title="DEWALT 20V MAX Lithium-Ion Battery 2-Pack, 5.0 Ah (DCB205-2c)"
     alt="Two DEWALT 20V MAX 5.0 Ah battery packs with fuel gauge"
 ></gift-item>
+<gift-item
+    link="https://www.ceibasf.com/teong-u-bryn-harness-bag.html"
+    linkText="Ceiba SF"
+    image="https://cdn.shoplightspeed.com/shops/639835/files/76344831/teong-bryn-harness-bag.jpg"
+    id="teong-bryn-harness-bag"
+    description="TEO+NG Bryn harness bag in black"
+    price="899"
+    title="TEO+NG Bryn Harness Bag"
+    alt="TEO+NG black leather Bryn harness bag"
+></gift-item>
 </section>
 
 
