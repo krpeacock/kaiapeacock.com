@@ -87,6 +87,22 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
 </section>
 
 
+<h2>Games</h2>
+<section class="gift-section">
+<gift-item
+    link="https://anbernic.com/products/rg-dds?variant=50715348599041"
+    linkText="ANBERNIC"
+    image="https://anbernic.com/cdn/shop/files/eg.jpg?v=1792131877&width=800"
+    id="anbernic-rg-dds"
+    description="12GB RAM + 256GB storage, Glacier White, no SD card (pre-order)"
+    originalPrice="364.99"
+    price="349.99"
+    title="ANBERNIC RG DDS"
+    alt="ANBERNIC RG DDS handheld game console"
+></gift-item>
+</section>
+
+
 ## Sizing Guide
 
 Typical sizing: XL Women's
