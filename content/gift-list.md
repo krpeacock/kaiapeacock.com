@@ -124,6 +124,16 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     title="TEO+NG Bryn Harness Bag"
     alt="TEO+NG black leather Bryn harness bag"
 ></gift-item>
+<gift-item
+    link="https://teenage.engineering/store/ep-35"
+    linkText="teenage engineering"
+    image="https://assets.teenage.engineering/_img/store/f3c82b6c9078cef629cce2c3c366b8b01d9d54682df0d99777bb259e4ce19602.webp"
+    id="teenage-engineering-ko-amp-35"
+    description="K.O.-AMP 35 (EP-35): portable instrument amp, bluetooth speaker and USB audio interface"
+    price="399"
+    title="teenage engineering K.O.-AMP 35"
+    alt="teenage engineering K.O.-AMP 35 portable amplifier"
+></gift-item>
 </section>
 
 
