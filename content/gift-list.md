@@ -115,7 +115,7 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     linkText="Nintendo"
     image="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_1.0/store/software/switch2/70070000037146/f7aa212e1665ff0acf2aef5f495c8cb4ab9197414b083840bbd10362c6e19bd3"
     id="pokemon-pokopia-expansion-pass"
-    description="Expansion Pass DLC for Pokemon Pokopia, three waves of content (Switch 2, releases June 9 2026)"
+    description="Expansion Pass DLC for Pokemon Pokopia, three waves of content (Switch 2, releases June 9 2026) - base game already owned"
     price="34.99"
     title="Pokemon Pokopia Expansion Pass"
     alt="Pokemon Pokopia Expansion Pass key art"
