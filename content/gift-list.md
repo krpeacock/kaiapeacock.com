@@ -100,6 +100,26 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     title="ANBERNIC RG DDS"
     alt="ANBERNIC RG DDS handheld game console"
 ></gift-item>
+<gift-item
+    link="https://www.nintendo.com/us/store/products/nintendo-switch-2-pro-controller-123674/"
+    linkText="Nintendo"
+    image="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_1.0/ncom/My%20Nintendo%20Store/EN-US/Nintendo%20Switch%202/Controllers/Pro%20Controllers/123674-nintendo-switch-2-pro-controller-package-front-2000x2000"
+    id="nintendo-switch-2-pro-controller"
+    description="Official Pro Controller for Nintendo Switch 2"
+    price="89.99"
+    title="Nintendo Switch 2 Pro Controller"
+    alt="Nintendo Switch 2 Pro Controller box art"
+></gift-item>
+<gift-item
+    link="https://www.nintendo.com/us/store/products/pokemon-pokopia-expansion-pass-70070000037146-switch-2/"
+    linkText="Nintendo"
+    image="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_1.0/store/software/switch2/70070000037146/f7aa212e1665ff0acf2aef5f495c8cb4ab9197414b083840bbd10362c6e19bd3"
+    id="pokemon-pokopia-expansion-pass"
+    description="Expansion Pass DLC for Pokemon Pokopia, three waves of content (Switch 2, releases June 9 2026)"
+    price="34.99"
+    title="Pokemon Pokopia Expansion Pass"
+    alt="Pokemon Pokopia Expansion Pass key art"
+></gift-item>
 </section>
 
 
