@@ -151,6 +151,26 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     alt="Nintendo Switch 2 Pro Controller box art"
 ></gift-item>
 <gift-item
+    link="https://www.genkithings.com/products/genki-grips-split-shell?variant=67739022819402"
+    linkText="Genki"
+    image="https://cdn.shopify.com/s/files/1/0083/9112/files/genki-grips-thumb-split-white-20261103.png?v=1793717793&width=800"
+    id="genki-grips-split-shell-polar-white"
+    description="Genki Grips Split Shell in Polar White (Cyber Panda setup, part 1 of 2)"
+    price="29"
+    title="Genki Grips Split Shell for Switch 2"
+    alt="Genki Grips Split Shell case in Polar White"
+></gift-item>
+<gift-item
+    link="https://www.genkithings.com/products/genki-grips-playful-grips?variant=67739029274698"
+    linkText="Genki"
+    image="https://cdn.shopify.com/s/files/1/0083/9112/files/genki-grips-thumb-playful-haze-20261103.png?v=1793717792&width=800"
+    id="genki-grips-playful-pack-smoky-haze"
+    description="Genki Grips Playful Grip Pack in Smoky Haze (Cyber Panda setup, part 2 of 2) - includes the Dragonback, Handlebar and Boomerang shapes"
+    price="25"
+    title="Genki Grips Playful Grip Pack for Switch 2"
+    alt="Genki Grips Playful Grip Pack in Smoky Haze"
+></gift-item>
+<gift-item
     link="https://www.nintendo.com/us/store/products/pokemon-pokopia-expansion-pass-70070000037146-switch-2/"
     linkText="Nintendo"
     image="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_1.0/store/software/switch2/70070000037146/f7aa212e1665ff0acf2aef5f495c8cb4ab9197414b083840bbd10362c6e19bd3"
