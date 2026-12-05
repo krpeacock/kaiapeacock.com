@@ -68,6 +68,16 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     title="Razzle Dazzle Ring"
     alt="Silver Razzle Dazzle Ring by STUDIOCULT"
 ></gift-item>
+<gift-item
+    link="https://www.ceibasf.com/jungle-tribe-womens-leather-badlands-bra.html?id=103661516"
+    linkText="Ceiba SF"
+    image="https://cdn.shoplightspeed.com/shops/639835/files/62182084/jungle-tribe-badlands-bra.jpg"
+    id="ceiba-jungle-tribe-badlands-bra"
+    description="Jungle Tribe leather Badlands bra in black, size L (their largest size) - sold out online as of Dec 2026"
+    price="195"
+    title="Jungle Tribe Badlands Bra"
+    alt="Jungle Tribe black leather Badlands bra"
+></gift-item>
 </section>
 
 
