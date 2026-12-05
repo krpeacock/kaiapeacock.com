@@ -38,11 +38,11 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     alt="Black leather John Fluevog Bond Girl boot with buckle details"
 ></gift-item>
 <gift-item
-    link="https://www.avenue.com/products/the-darcy-bootie/1010364.html?dwvar_1010364_color=4307709"
+    link="https://www.avenue.com/products/the-darcy-bootie/1010364.html?dwvar_1010364_color=4307709&dwvar_1010364_shoeSize=13&dwvar_1010364_shoeWidth=M"
     linkText="Avenue"
     image="https://www.avenue.com/dw/image/v2/BBKT_PRD/on/demandware.static/-/Sites-masterCatalog_Roamans/default/dwf4322bbd/images/hi-res/0035_55115_mc_3498.jpg?sw=653&sh=940&sm=fit&q=90&strip=false"
     id="avenue-darcy-bootie"
-    description="The Darcy Bootie in black - sizes 7-13 in M/W/WW widths"
+    description="The Darcy Bootie in black, size 13M (medium width)"
     originalPrice="99.99"
     price="39.99"
     title="The Darcy Bootie"
