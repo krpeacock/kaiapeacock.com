@@ -58,6 +58,16 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     title="Mini Carabiner Earring"
     alt="Silver mini carabiner earring by STUDIOCULT"
 ></gift-item>
+<gift-item
+    link="https://studiocult.co/products/razzle-dazzle-ring?variant=45392951804129"
+    linkText="STUDIOCULT"
+    image="https://studiocult.co/cdn/shop/files/ShGlmqI2dQtIVcfQ2XeOH3AM_YsemTDuvzlTRGfnTsU.jpg?v=1774880277&width=850"
+    id="studiocult-razzle-dazzle-ring"
+    description="Razzle Dazzle Ring in silver, size 11"
+    price="95"
+    title="Razzle Dazzle Ring"
+    alt="Silver Razzle Dazzle Ring by STUDIOCULT"
+></gift-item>
 </section>
 
 
