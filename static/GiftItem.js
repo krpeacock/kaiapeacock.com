@@ -1,11 +1,14 @@
 // Custom Html Element: <gift-item></gift-item>
 
 import("./checkbox.js");
+import { fetchGiftStatus, toggleGift } from "./gift-status.js";
 
 class GiftItem extends HTMLElement {
   interval = null;
 
   pending = true;
+
+  lastKnownStatus = null;
 
   constructor() {
     super();
@@ -152,20 +155,17 @@ class GiftItem extends HTMLElement {
       this.pending = true;
 
       this.interval = clearInterval(this.interval);
-      const response = await fetch(
-        `https://eoexx-syaaa-aaaab-qahzq-cai.icp0.io/gifts/${this.id}/toggle`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      if (response.ok) {
-        const json = await response.json();
-        const { status } = json;
+      try {
+        const status = await toggleGift(this.id);
         this.updateCheckbox(status);
         this.pollStatus();
+      } catch (error) {
+        // The canister's toggle route can reject; don't leave the checkbox
+        // stuck in its pending state when that happens.
+        console.error(error);
+        this.updateCheckbox(this.lastKnownStatus ?? "unbought");
+        this.pollStatus();
+        this.showReservationError();
       }
     });
     label.appendChild(checkbox);
@@ -175,7 +175,22 @@ class GiftItem extends HTMLElement {
 
     this.status().then(() => {
       this.pending = false;
+    }).catch((error) => {
+      console.error(error);
+      this.pending = false;
     });
+  }
+
+  showReservationError() {
+    let warning = this.shadowRoot.querySelector("#reservation-error");
+    if (!warning) {
+      warning = document.createElement("p");
+      warning.id = "reservation-error";
+      warning.style.color = "#d32f2f";
+      warning.style.fontSize = "0.85em";
+      this.shadowRoot.appendChild(warning);
+    }
+    warning.textContent = "Couldn't save that - the gift list canister is not responding.";
   }
 
   static get observedAttributes() {
@@ -261,18 +276,15 @@ class GiftItem extends HTMLElement {
   }
 
   async status() {
-    return await fetch(
-      `https://eoexx-syaaa-aaaab-qahzq-cai.icp0.io/gifts/${this.id}`
-    ).then(async (response) => {
-      if (response.ok) {
-        const json = await response.json();
-        const { status } = json;
+    return await fetchGiftStatus(this.id)
+      .then((status) => {
+        this.lastKnownStatus = status;
         this.updateCheckbox(status);
-
-        return response;
-      }
-      throw new Error("Network response was not ok.");
-    });
+      })
+      .catch((error) => {
+        console.error(error);
+        throw error;
+      });
   }
 
   /**
