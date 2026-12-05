@@ -48,6 +48,16 @@ Mostly a place to keep track of things I'm interested in, for when holidays and 
     title="The Darcy Bootie"
     alt="The Darcy Bootie in black from Avenue"
 ></gift-item>
+<gift-item
+    link="https://studiocult.co/products/mini-carabiner-earring?variant=46600533442785"
+    linkText="STUDIOCULT"
+    image="https://studiocult.co/cdn/shop/files/Silver_2_f89cec37-0a0f-4d15-bd80-d7c9105e0ef0.jpg?v=1776713804&width=850"
+    id="studiocult-mini-carabiner-earring"
+    description="Mini Carabiner Earring in silver, single earring (pairs are $80)"
+    price="45"
+    title="Mini Carabiner Earring"
+    alt="Silver mini carabiner earring by STUDIOCULT"
+></gift-item>
 </section>
 
 
