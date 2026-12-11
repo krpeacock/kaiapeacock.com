@@ -31,12 +31,6 @@ Since the early days of the COVID-19 pandemic, I've spent years working remotely
 
 ---
 
-Since I'm married, a lot of my home life is shared doing things with my husband. Cooking, cleaning, watching shows on [https://dropout.tv](dropout.tv), playing games together. I enjoy his company, and enjoy bantering with them about the news, politics, and sending them too many Reels. We have a few hobbies in common, such as TTRPG's, video games, 3d printing, and karaoke. Most of the time we spend is just parallel play, enjoying each other's company as we entertain ourselves in the same space or watch a show together,
-
-My girlfriend and I see each other most weekends too, and I enjoy cooking, going out to events, and spending similar unstructured time with her. It's been nice to have a robust support system.
-
----
-
 Two days a week, I swim with the [SF Tsunamis](https://www.sftsunami.org/), an LGBT swim club in San Francisco. Swimming was a huge part of my life growing up, and it's something I'm glad to be involved in. I've finally gotten back into competition shape, and I'm racing with the US Master's league.
 
 3 hours a week is all I generally manage though. That's already such a small amount of time! Partly because the other practices are at further away pools, but otherwise it's because I'm *"too busy"*. That's wild to acknowledge, but it's true. I joined the team because I wanted more consistency in my schedule, and it's been working. I only make it two days a week, and it's still the most consistent thing I've invested into outside of work and simply *"being at home"*.
@@ -77,11 +71,9 @@ I got in trouble with my home church for asking too many questions. Eventually I
 
 Without even knowing the word drag, I wore a french maid costume out to a halloween swing dance party. Such a funny joke.
 
-I met my husband while studying abroad in Oxford.
+I met my ex-husband while studying abroad in Oxford.
 
 I finally found the other queers at Wheaton College. I'll never know if they saw who I was then.
-
-My psychiatrist diagnosed me with major depression and ADHD.
 
 I signed a pledge to never donate to the college if they fired Dr. Larycia Hawkins for expressing solidarity with Muslim people. They fired her in 2015.
 
