@@ -1,68 +1,76 @@
-// Shared helpers for talking to the gift-list canister's HTTP interface.
+// Talk to the gift-list canister over its Candid interface.
 //
-// The canister exposes two routes that matter here:
-//   GET  /gifts        -> [{ id, status }]  (always served)
-//   GET  /gifts/{id}   -> { id, status }    (can reject with 503)
-//   POST /gifts/{id}/toggle -> { id, status }
-//
-// The per-id route has been observed returning HTTP 503 canister_reject while
-// the list route kept working, so status lookups fall back to the list.
+// The canister's HTTP routes are broken: GET /gifts serves a stale cache and
+// POST /gifts/{id}/toggle rejects with 503. The Candid methods (getGift,
+// updateGift) work, so the browser uses @dfinity/agent instead.
 
-export const GIFTS_API = "https://eoexx-syaaa-aaaab-qahzq-cai.icp0.io";
+export const GIFTS_CANISTER_ID = "eoexx-syaaa-aaaab-qahzq-cai";
 
-/**
- * Look up one gift's status, preferring the single-item endpoint.
- *
- * @param {string} id gift id, must match the `id` attribute in content/gift-list.md
- * @param {{ fetchImpl?: typeof fetch }} [options]
- * @returns {Promise<"bought" | "unbought">}
- */
-export async function fetchGiftStatus(id, { fetchImpl = fetch } = {}) {
-  try {
-    const response = await fetchImpl(`${GIFTS_API}/gifts/${id}`);
-    if (response.ok) {
-      const { status } = await response.json();
-      if (status) return status;
-    }
-  } catch {
-    // fall through to the list endpoint
-  }
+const AGENT_URL = "https://esm.sh/@dfinity/agent@2.4.1";
 
-  const response = await fetchImpl(`${GIFTS_API}/gifts`);
-  if (!response.ok) {
-    throw new Error(`Gift list unavailable (HTTP ${response.status})`);
-  }
+const idlFactory = ({ IDL }) => {
+  const Status = IDL.Variant({ bought: IDL.Null, unbought: IDL.Null });
+  const Gift = IDL.Record({
+    id: IDL.Text,
+    status: Status,
+    modifiedBy: IDL.Opt(IDL.Principal),
+  });
+  const Result = IDL.Variant({ ok: IDL.Null, err: IDL.Text });
+  return IDL.Service({
+    getGift: IDL.Func([IDL.Text], [IDL.Opt(Gift)], ["query"]),
+    updateGift: IDL.Func([IDL.Text, Status], [Result], []),
+  });
+};
 
-  const gifts = await response.json();
-  const gift = Array.isArray(gifts)
-    ? gifts.find((candidate) => candidate?.id === id)
-    : undefined;
-  if (!gift?.status) {
+let actorPromise;
+
+function getActor() {
+  actorPromise ??= import(AGENT_URL).then(({ HttpAgent, Actor }) => {
+    const agent = new HttpAgent({ host: "https://icp0.io" });
+    return Actor.createActor(idlFactory, {
+      agent,
+      canisterId: GIFTS_CANISTER_ID,
+    });
+  });
+  return actorPromise;
+}
+
+const toLabel = (status) => ("bought" in status ? "bought" : "unbought");
+
+async function readGift(actor, id) {
+  const [gift] = (await actor.getGift(id)) ?? [];
+  if (!gift) {
     throw new Error(`Gift "${id}" not found in gift list`);
   }
+  return gift;
+}
 
-  return gift.status;
+/**
+ * Look up one gift's status.
+ *
+ * @param {string} id gift id, must match the `id` attribute in content/gift-list.md
+ * @param {{ actor?: object }} [options]
+ * @returns {Promise<"bought" | "unbought">}
+ */
+export async function fetchGiftStatus(id, { actor } = {}) {
+  const gift = await readGift(actor ?? (await getActor()), id);
+  return toLabel(gift.status);
 }
 
 /**
  * Toggle a gift's reserved status.
  *
  * @param {string} id
- * @param {{ fetchImpl?: typeof fetch }} [options]
+ * @param {{ actor?: object }} [options]
  * @returns {Promise<"bought" | "unbought">}
  */
-export async function toggleGift(id, { fetchImpl = fetch } = {}) {
-  const response = await fetchImpl(`${GIFTS_API}/gifts/${id}/toggle`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Could not toggle gift "${id}" (HTTP ${response.status})`);
+export async function toggleGift(id, { actor } = {}) {
+  const canister = actor ?? (await getActor());
+  const gift = await readGift(canister, id);
+  const next = "bought" in gift.status ? { unbought: null } : { bought: null };
+  const result = await canister.updateGift(id, next);
+  if ("err" in result) {
+    throw new Error(`Could not toggle gift "${id}": ${result.err}`);
   }
-
-  const { status } = await response.json();
-  return status;
+  return toLabel(next);
 }

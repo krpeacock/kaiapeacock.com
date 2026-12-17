@@ -3,96 +3,75 @@ import assert from "node:assert/strict";
 
 import { fetchGiftStatus, toggleGift } from "../static/gift-status.js";
 
-const API = "https://eoexx-syaaa-aaaab-qahzq-cai.icp0.io";
-
-const jsonResponse = (status, body) => ({
-  ok: status >= 200 && status < 300,
-  status,
-  json: async () => body,
+const gift = (id, bought) => ({
+  id,
+  status: bought ? { bought: null } : { unbought: null },
+  modifiedBy: [],
 });
 
-/**
- * Fake fetch that maps url -> response factory, and records calls.
- */
-function fakeFetch(routes) {
+function fakeActor({ gifts = [], updateResult = { ok: null } } = {}) {
+  const state = new Map(gifts.map((g) => [g.id, g]));
   const calls = [];
-  const impl = async (url, init) => {
-    calls.push({ url, init });
-    const key = Object.keys(routes).find((pattern) =>
-      url.startsWith(pattern)
-    );
-    if (!key) throw new Error(`unexpected fetch: ${url}`);
-    const value = routes[key];
-    if (value instanceof Error) throw value;
-    return typeof value === "function" ? value(url, init) : value;
+  return {
+    calls,
+    async getGift(id) {
+      calls.push({ method: "getGift", id });
+      const found = state.get(id);
+      return found ? [found] : [];
+    },
+    async updateGift(id, status) {
+      calls.push({ method: "updateGift", id, status });
+      if ("err" in updateResult) return updateResult;
+      const found = state.get(id);
+      if (!found) return { err: "Gift not found" };
+      state.set(id, { ...found, status });
+      return { ok: null };
+    },
   };
-  impl.calls = calls;
-  return impl;
 }
 
-test("uses the per-item endpoint when it succeeds", async () => {
-  const fetchImpl = fakeFetch({
-    [`${API}/gifts/coat`]: jsonResponse(200, { id: "coat", status: "bought" }),
-    [`${API}/gifts`]: jsonResponse(200, []),
-  });
-
-  assert.equal(await fetchGiftStatus("coat", { fetchImpl }), "bought");
-  assert.equal(fetchImpl.calls.length, 1, "should not need the list fallback");
+test("fetchGiftStatus returns bought for a bought gift", async () => {
+  const actor = fakeActor({ gifts: [gift("coat", true)] });
+  assert.equal(await fetchGiftStatus("coat", { actor }), "bought");
 });
 
-test("falls back to the gift list when the per-item endpoint rejects", async () => {
-  const fetchImpl = fakeFetch({
-    [`${API}/gifts/dewalt-atomic-drill-driver`]: jsonResponse(503, {
-      error_type: "canister_reject",
-    }),
-    [`${API}/gifts`]: jsonResponse(200, [
-      { id: "coat", status: "bought" },
-      { id: "dewalt-atomic-drill-driver", status: "unbought" },
-    ]),
-  });
-
-  assert.equal(
-    await fetchGiftStatus("dewalt-atomic-drill-driver", { fetchImpl }),
-    "unbought"
-  );
+test("fetchGiftStatus returns unbought for an unbought gift", async () => {
+  const actor = fakeActor({ gifts: [gift("coat", false)] });
+  assert.equal(await fetchGiftStatus("coat", { actor }), "unbought");
 });
 
-test("falls back to the gift list when the per-item request throws", async () => {
-  const fetchImpl = fakeFetch({
-    [`${API}/gifts/coat`]: new Error("network down"),
-    [`${API}/gifts`]: jsonResponse(200, [{ id: "coat", status: "unbought" }]),
-  });
-
-  assert.equal(await fetchGiftStatus("coat", { fetchImpl }), "unbought");
+test("fetchGiftStatus throws when the gift is missing", async () => {
+  const actor = fakeActor({ gifts: [gift("coat", true)] });
+  await assert.rejects(() => fetchGiftStatus("ghost", { actor }), /ghost/);
 });
 
-test("throws when the gift is missing from both endpoints", async () => {
-  const fetchImpl = fakeFetch({
-    [`${API}/gifts/ghost`]: jsonResponse(503, {}),
-    [`${API}/gifts`]: jsonResponse(200, [{ id: "coat", status: "bought" }]),
+test("toggleGift flips unbought to bought", async () => {
+  const actor = fakeActor({ gifts: [gift("coat", false)] });
+  assert.equal(await toggleGift("coat", { actor }), "bought");
+  const update = actor.calls.find((c) => c.method === "updateGift");
+  assert.deepEqual(update, {
+    method: "updateGift",
+    id: "coat",
+    status: { bought: null },
   });
-
-  await assert.rejects(() => fetchGiftStatus("ghost", { fetchImpl }), /ghost/);
 });
 
-test("toggle returns the new status on success", async () => {
-  const fetchImpl = fakeFetch({
-    [`${API}/gifts/coat/toggle`]: jsonResponse(200, {
-      id: "coat",
-      status: "bought",
-    }),
-  });
-
-  assert.equal(await toggleGift("coat", { fetchImpl }), "bought");
-  assert.equal(fetchImpl.calls[0].init.method, "POST");
+test("toggleGift flips bought to unbought", async () => {
+  const actor = fakeActor({ gifts: [gift("coat", true)] });
+  assert.equal(await toggleGift("coat", { actor }), "unbought");
+  const update = actor.calls.find((c) => c.method === "updateGift");
+  assert.deepEqual(update.status, { unbought: null });
 });
 
-test("toggle throws a useful error when the route rejects", async () => {
-  const fetchImpl = fakeFetch({
-    [`${API}/gifts/coat/toggle`]: jsonResponse(503, {
-      error_type: "canister_reject",
-    }),
+test("toggleGift throws a useful error when the canister rejects", async () => {
+  const actor = fakeActor({
+    gifts: [gift("coat", false)],
+    updateResult: { err: "nope" },
   });
+  await assert.rejects(() => toggleGift("coat", { actor }), /toggle/i);
+});
 
-  await assert.rejects(() => toggleGift("coat", { fetchImpl }), /toggle/i);
+test("toggleGift throws when the gift is missing", async () => {
+  const actor = fakeActor({ gifts: [] });
+  await assert.rejects(() => toggleGift("ghost", { actor }), /ghost/);
 });
